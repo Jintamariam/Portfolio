@@ -104,22 +104,64 @@ h2{font-size:26px;color:var(--navy);margin:4px 0 20px}
 .cta-btns .p{background:#fff;color:var(--navy)}
 .cta-btns .s{border:1px solid rgba(255,255,255,.45);color:#fff}
 #contact footer{color:#93a8c4;font-size:13px;margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;padding:9px}
+.burger span{display:block;height:2px;background:var(--navy);margin:5px 0;border-radius:2px;transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mbar{display:none}
 @media(max-width:860px){
- .menu a:not(.btn){display:none}
- .hero-grid{grid-template-columns:1fr;text-align:left}
- .photo{width:120px;height:120px}
- .hero h1{font-size:32px}
+ body{font-size:15.5px;padding-bottom:76px}
+ .bar{height:56px}
+ .brand{font-size:16px}
+ .burger{display:block}
+ .menu{position:absolute;top:56px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 16px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(10,37,64,.08);display:none}
+ .menu.open{display:flex}
+ .menu a{padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+ .menu .btn{border:0;text-align:center;margin-top:12px;padding:12px}
+ .hero{padding:36px 0 32px}
+ .hero-grid{grid-template-columns:1fr;gap:18px;text-align:center;justify-items:center}
+ .photo{width:116px;height:116px}
+ .hero h1{font-size:28px}
+ .hero .title{font-size:16px}
+ .hero .summary{font-size:15px;margin-top:12px}
+ .facts{justify-content:center;flex-direction:column;gap:4px;align-items:center}
+ .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+ .actions a{text-align:center;padding:12px}
+ .actions .p{grid-column:1/-1}
+ .actions a[href^="mailto"]{display:none}
  .stats{grid-template-columns:1fr 1fr}
+ .stat{padding:18px 10px}
+ .stat strong{font-size:22px}
+ .stat span{font-size:12.5px}
  .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ main{padding:4px 14px 20px}
+ section{padding:24px 18px;margin-top:14px;border-radius:12px}
+ h2{font-size:22px;margin-bottom:16px}
+ .job-head{flex-direction:column;gap:2px}
  .wins,.skills{grid-template-columns:1fr}
+ .wins{gap:10px}
+ .skills{gap:24px}
+ .sk{font-size:14.5px}
+ .lvl i{width:16px}
  .proj,.edu-row{grid-template-columns:1fr;gap:4px}
- section{padding:24px 20px}
+ .kind{padding-top:0}
+ .proj h3{font-size:17px}
+ .cta{flex-direction:column;align-items:stretch;text-align:center}
+ .cta-btns{display:grid;grid-template-columns:1fr 1fr}
+ .cta-btns a{text-align:center}
+ .mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:30;background:var(--navy);border-radius:14px;box-shadow:0 10px 30px rgba(10,37,64,.35);padding:6px}
+ .mbar a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:6px 0;border-radius:10px}
+ .mbar a span{font-size:11.5px;font-weight:500;color:#c7d6ea}
+ .mbar a.cv{background:var(--blue)}
+ .mbar a.cv span{color:#fff}
 }
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
  <a class="brand" href="#top">Jinta Mariam Kurian<span>.</span></a>
+ <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
  <nav class="menu"><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a class="btn" href="#contact">Contact</a></nav>
 </div></header>
 <div class="hero" id="top"><div class="wrap hero-grid">
@@ -130,7 +172,7 @@ h2{font-size:26px;color:var(--navy);margin:4px 0 20px}
   <p class="summary">Data Analyst with hands-on experience building automated reporting, data quality and AI-powered systems used daily by 1,000+ clients. Skilled in Python, Google Apps Script, SQL, Power BI, Looker Studio and the Gemini API. MSc in Data Science with a published research paper.</p>
   <div class="facts"><span><b>Location:</b> Dubai, UAE</span><span><b>Availability:</b> Immediate</span><span><b>Languages:</b> English, Malayalam, Hindi</span></div>
   <div class="actions">
-   <a class="p" href="https://drive.google.com/file/d/1tsWi4uPM7IFUBy5-aTGq5USD1IFrZUa-/view?usp=drive_link" target="_blank" rel="noopener">Download CV</a>
+   <a class="p" href="https://drive.google.com/file/d/1_XLZF9hFO5VykLGDKDd_IU9ySfXVllY8/view?usp=drive_link" target="_blank" rel="noopener">Download CV</a>
    <a class="s" href="https://www.linkedin.com/in/jinta-mariam-kurian-99b845285/" target="_blank" rel="noopener">LinkedIn</a>
    <a class="s" href="https://github.com/Jintamariam" target="_blank" rel="noopener">GitHub</a>
    <a class="s" href="mailto:jintamariamkurian@gmail.com">Email</a>
@@ -189,7 +231,7 @@ h2{font-size:26px;color:var(--navy);margin:4px 0 20px}
         </div>
         <div class="sk-group">
           <h3>Also comfortable with</h3>
-          <div class="pills"><span>Zapier</span><span>REST APIs &amp; Webhooks</span><span>WhatsApp API (WATI)</span><span>RAG &amp; FAISS</span><span>Streamlit</span><span>React Native</span><span>TypeScript</span><span>HTML</span><span>Git</span><span>Data Validation</span><span>SOPs &amp; Documentation</span></div>
+          <div class="pills"><span>REST APIs &amp; Webhooks</span><span>WhatsApp API (WATI)</span><span>RAG &amp; FAISS</span><span>Streamlit</span><span>React Native</span><span>TypeScript</span><span>HTML</span><span>Git</span><span>Data Validation</span><span>SOPs &amp; Documentation</span></div>
         </div>
       </div>
     </section>
@@ -199,7 +241,7 @@ h2{font-size:26px;color:var(--navy);margin:4px 0 20px}
       <h2>Selected work</h2>
       <article class="proj"><p class="kind">Production</p><div><h3>Automated Coach Wellness Reports</h3><p>Per-coach PDF reports generated and emailed automatically, with athlete training-load trends, 5-zone injury-risk flags, pain tracking, squad KPIs and escalation alerts.</p><div class="pills"><span>Apps Script</span><span>PDF automation</span><span>Sheets</span></div></div></article>
       <article class="proj"><p class="kind">Production</p><div><h3>Compliance &amp; Data Quality System</h3><p>A daily orchestrator that audits Drive folders, session records and client data, then sends severity-ranked alerts. Refined over 30+ iterations to handle typo-tolerant matching and large datasets reliably.</p><div class="pills"><span>Apps Script</span><span>Drive API</span><span>Sheets API</span></div></div></article>
-      <article class="proj"><p class="kind">Automation</p><div><h3>Alert Automation with Watchdog</h3><p>An email-to-task workflow that turns urgent alerts into high-priority tasks, plus a website change monitor. A separate heartbeat watchdog warns me if the automation itself stops running.</p><div class="pills"><span>Zapier</span><span>Apps Script</span><span>Python</span><span>Webhooks</span></div></div></article>
+      <article class="proj"><p class="kind">Production</p><div><h3>Recovery Session Scheduler</h3><p>A booking web app for recovery sessions that manages therapist schedules, syncs bookings with the facility system and sends automatic WhatsApp confirmations and reminders to clients.</p><div class="pills"><span>Apps Script Web App</span><span>WATI API</span><span>Sheets</span></div></div></article>
       <article class="proj"><p class="kind">AI</p><div><h3>CyberChat - Legal RAG Chatbot</h3><p>A retrieval-augmented chatbot for legal information using Llama 3, Google embeddings and FAISS, improving retrieval accuracy by 25-40% through better chunking and embedding choices.</p><div class="pills"><span>Python</span><span>RAG</span><span>FAISS</span><span>Streamlit</span></div><a class="more" href="https://github.com/Jintamariam" target="_blank" rel="noopener">View on GitHub ↗</a></div></article>
       <article class="proj"><p class="kind">Power BI</p><div><h3>Dubai Rental Market Dashboard <span class="tag-wip">In progress</span></h3><p>An interactive Power BI dashboard analysing Dubai rental prices by area, property type and time, with data cleaning and quality flags built into the model.</p><div class="pills"><span>Power BI</span><span>Power Query</span><span>Data Cleaning</span></div></div></article>
       <article class="proj"><p class="kind">Freelance</p><div><h3>LivGo - Landlord App</h3><p>Landlord-facing frontend for a property management app: a dashboard with live occupancy and revenue cards, search and filters, and a multi-step onboarding flow with OTP and KYC upload.</p><div class="pills"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Zustand</span></div></div></article>
@@ -225,8 +267,17 @@ h2{font-size:26px;color:var(--navy);margin:4px 0 20px}
       <footer>© 2026 Jinta Mariam Kurian · Dubai, UAE</footer>
     </section>
   </main>
+<div class="mbar">
+ <a href="tel:+971509686477">📞<span>Call</span></a>
+ <a href="mailto:jintamariamkurian@gmail.com">✉️<span>Email</span></a>
+ <a href="https://www.linkedin.com/in/jinta-mariam-kurian-99b845285/" target="_blank" rel="noopener">in<span>LinkedIn</span></a>
+ <a class="cv" href="https://drive.google.com/file/d/1_XLZF9hFO5VykLGDKDd_IU9ySfXVllY8/view?usp=drive_link" target="_blank" rel="noopener">⬇<span>CV</span></a>
+</div>
 <script>
 document.querySelectorAll('.lvl').forEach(el=>{const n=+el.dataset.l;for(let i=1;i<=5;i++){const b=document.createElement('i');if(i<=n)b.className='on';el.appendChild(b);}});
+const bg=document.querySelector('.burger'),mn=document.querySelector('.menu');
+bg.addEventListener('click',()=>{const o=bg.getAttribute('aria-expanded')==='true';bg.setAttribute('aria-expanded',String(!o));mn.classList.toggle('open',!o);});
+mn.addEventListener('click',e=>{if(e.target.matches('a')){mn.classList.remove('open');bg.setAttribute('aria-expanded','false');}});
 </script>
 </body>
 </html>
