@@ -84,7 +84,7 @@ h2{font-size:26px;color:var(--navy);margin:4px 0 20px}
 .proj p{color:var(--ink-2);font-size:15px}
 .proj .pills{margin-top:10px}
 .more{display:inline-block;margin-top:8px;color:var(--blue);font-weight:600;font-size:14px;text-decoration:none}
-.tag-wip{font-size:11.5px;font-weight:600;background:#fff4e5;color:#9a5b00;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+.tag-wip{white-space:nowrap;display:inline-block;font-size:11.5px;font-weight:600;background:#fff4e5;color:#9a5b00;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
 .paper{background:var(--blue-soft);border-radius:8px;padding:18px 20px;margin-bottom:10px}
 .paper .label{font-size:11.5px}
 .paper h3{font-size:17px;color:var(--navy);margin:4px 0}
@@ -99,6 +99,7 @@ h2{font-size:26px;color:var(--navy);margin:4px 0 20px}
 .cta .label{color:#93b4e8}
 .cta h2{color:#fff;margin-bottom:6px}
 .cta p{color:#c7d6ea}
+.nw{white-space:nowrap}
 .cta-btns{display:flex;gap:10px;flex-wrap:wrap}
 .cta-btns a{text-decoration:none;font-weight:600;padding:11px 18px;border-radius:6px;font-size:14.5px}
 .cta-btns .p{background:#fff;color:var(--navy)}
@@ -150,7 +151,8 @@ h2{font-size:26px;color:var(--navy);margin:4px 0 20px}
  .cta{flex-direction:column;align-items:stretch;text-align:center}
  .cta-btns{display:grid;grid-template-columns:1fr 1fr}
  .cta-btns a{text-align:center}
- .mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:30;background:var(--navy);border-radius:14px;box-shadow:0 10px 30px rgba(10,37,64,.35);padding:6px}
+ .mbar{transform:translateY(130%);opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:none;display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:30;background:var(--navy);border-radius:14px;box-shadow:0 10px 30px rgba(10,37,64,.35);padding:6px}
+ .mbar.show{transform:none;opacity:1;pointer-events:auto}
  .mbar a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:6px 0;border-radius:10px}
  .mbar a span{font-size:11.5px;font-weight:500;color:#c7d6ea}
  .mbar a.cv{background:var(--blue)}
@@ -261,7 +263,7 @@ h2{font-size:26px;color:var(--navy);margin:4px 0 20px}
 
     <section id="contact">
       <div class="cta">
-        <div><p class="label">Get in touch</p><h2>Let's talk about your team's data</h2><p>Based in Dubai and available to join immediately.<br>jintamariamkurian@gmail.com · +971 50 968 6477</p></div>
+        <div><p class="label">Get in touch</p><h2>Let's talk about your team's data</h2><p>Based in Dubai and available to join immediately.<br><span class="nw">jintamariamkurian@gmail.com</span> · <span class="nw">+971 50 968 6477</span></p></div>
         <div class="cta-btns"><a class="p" href="mailto:jintamariamkurian@gmail.com">Email me</a><a class="s" href="https://www.linkedin.com/in/jinta-mariam-kurian-99b845285/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
       </div>
       <footer>© 2026 Jinta Mariam Kurian · Dubai, UAE</footer>
@@ -275,6 +277,8 @@ h2{font-size:26px;color:var(--navy);margin:4px 0 20px}
 </div>
 <script>
 document.querySelectorAll('.lvl').forEach(el=>{const n=+el.dataset.l;for(let i=1;i<=5;i++){const b=document.createElement('i');if(i<=n)b.className='on';el.appendChild(b);}});
+const mb=document.querySelector('.mbar'),act=document.querySelector('.actions');
+if('IntersectionObserver' in window){new IntersectionObserver(([e])=>mb.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(act);}else{mb.classList.add('show');}
 const bg=document.querySelector('.burger'),mn=document.querySelector('.menu');
 bg.addEventListener('click',()=>{const o=bg.getAttribute('aria-expanded')==='true';bg.setAttribute('aria-expanded',String(!o));mn.classList.toggle('open',!o);});
 mn.addEventListener('click',e=>{if(e.target.matches('a')){mn.classList.remove('open');bg.setAttribute('aria-expanded','false');}});
